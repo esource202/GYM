@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OWN GYM - Premium Fitness & Training Gym. Build your strongest self with professional trainers, modern equipment, and affordable memberships.">
+    <meta name="keywords" content="gym, fitness, training, membership, personal training, workout, OWN GYM">
+    <meta property="og:title" content="OWN GYM | Premium Fitness & Training Gym">
+    <meta property="og:description" content="Transform your fitness journey at OWN GYM">
+    <meta property="og:type" content="website">
+    <title>OWN GYM | Premium Fitness & Training Gym</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #FF6B35;
+            --secondary-color: #1a1a1a;
+            --accent-color: #FFD700;
+            --text-light: #ffffff;
+            --text-gray: #b0b0b0;
+            --card-bg: #2a2a2a;
+            --border-color: #3a3a3a;
+            --success-color: #4CAF50;
+            --danger-color: #f44336;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            background-color: rgba(26, 26, 26, 0.95);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .join-btn {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .join-btn:hover {
+            background-color: #FF5722;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--secondary-color);
+                flex-direction: column;
+                gap: 1rem;
+                padding: 2rem;
+                display: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 0.5rem 0;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .join-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ===== SECTIONS VISIBILITY ===== */
+        section {
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(42, 42, 42, 0.9) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="black"/><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background-color: #FF5722;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+
+        /* ===== SECTION HEADER ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+        }
+
+        /* ===== MEMBERSHIP PLANS ===== */
+        .membership-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .plan-card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .plan-card.featured {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--text-gray);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 0.5rem 0;
+            color: var(--text-gray);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .plan-features li:before {
+            content: "✓ ";
+            color: var(--success-color);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* ===== SHOP SECTION ===== */
+        .shop-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .shop-header {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, transparent 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 15px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .view-btn {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .view-btn:hover {
+            background-color: #FF5722;
+            transform: translateY(-2px);
+        }
+
+        /* ===== PRODUCT DETAIL SECTION ===== */
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .product-page {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--border-color);
+        }
+
+        .product-image-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image-large {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--border-color);
+        }
+
+        .product-colors {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .color-option {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 3px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .color-option:hover {
+            transform: scale(1.05);
+        }
+
+        .color-option.active {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .color-black { background-color: #1a1a1a; }
+        .color-white { background-color: #ffffff; }
+        .color-red { background-color: #FF6B35; }
+        .color-blue { background-color: #0066cc; }
+        .color-gray { background-color: #666666; }
+        .color-navy { background-color: #001f5f; }
+
+        .product-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .product-price-detail {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-gray);
+        }
+
+        .stars {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .product-description-detail {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .product-features {
+            margin-bottom: 2rem;
+        }
+
+        .product-features h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .product-features ul {
+            list-style: none;
+            color: var(--text-gray);
+        }
+
+        .product-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .product-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .size-section {
+            margin-bottom: 2rem;
+        }
+
+        .size-label {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .size-options {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            padding: 0.8rem 1.2rem;
+            background-color: var(--border-color);
+            color: var(--text-light);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .size-btn:hover {
+            border-color: var(--primary-color);
+        }
+
+        .size-btn.selected {
+            background-color: var(--primary-color);
+            color: #000;
+            border-color: var(--primary-color);
+        }
+
+        .size-info {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-top: 0.5rem;
+        }
+
+        .quantity-section {
+            margin-bottom: 2rem;
+        }
+
+        .quantity-label {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: fit-content;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background-color: var(--border-color);
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+
+        .quantity-display {
+            width: 50px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-buttons .btn {
+            flex: 1;
+        }
+
+        .shipping-info {
+            background-color: rgba(76, 175, 80, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .shipping-info h4 {
+            color: var(--success-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .shipping-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .success-message {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .success-message.show {
+            transform: translateX(0);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .about-intro {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, transparent 100%);
+            padding: 3rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            border: 2px solid var(--border-color);
+        }
+
+        .about-intro h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .about-intro p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .value-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .value-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .value-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(26, 26, 26, 0.9) 100%);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .contact-info p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .contact-channels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .contact-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .contact-card.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .contact-card.disabled:hover {
+            border-color: var(--border-color);
+            transform: none;
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .contact-card p {
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .contact-label-disabled {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        /* ===== BOOKING MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--border-color);
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .plan-info {
+            background-color: rgba(255, 107, 53, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .plan-info p {
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-info strong {
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--border-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.2);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .cancel-btn {
+            background-color: var(--border-color);
+            color: var(--text-light);
+        }
+
+        .cancel-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .submit-btn:hover {
+            background-color: #FF5722;
+        }
+
+        /* ===== FLOATING WHATSAPP ===== */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        .floating-whatsapp svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: rgba(26, 26, 26, 0.95);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-gray);
+            margin-top: 3rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons .btn {
+                width: 100%;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-whatsapp {
+                width: 50px;
+                height: 50px;
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+
+            .floating-whatsapp svg {
+                width: 28px;
+                height: 28px;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <a class="logo" onclick="showSection('home')">💪 OWN GYM</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a onclick="showSection('home')">Home</a></li>
+            <li><a onclick="showSection('shop')">Shop</a></li>
+            <li><a onclick="showSection('about')">About</a></li>
+            <li><a onclick="showSection('home'); setTimeout(() => document.getElementById('contact').scrollIntoView(), 100)">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <button class="join-btn" onclick="openBookingModal('Premium Plan', '৳2,999/month')">Join Now</button>
+    </nav>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home" class="active">
+        <!-- HERO -->
+        <div class="hero" id="heroSection">
+            <div class="hero-content">
+                <h1>Build Your Strongest Self</h1>
+                <p>Premium Fitness & Training at OWN GYM</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="openBookingModal('Premium Plan', '৳2,999/month')">Join Now</button>
+                    <button class="btn btn-secondary" onclick="showSection('shop')">Shop Products</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEMBERSHIP PLANS -->
+        <div class="membership-section">
+            <div class="section-header">
+                <h2 class="section-title">Membership Plans</h2>
+                <div class="section-subtitle">Choose the plan that fits your fitness journey</div>
+            </div>
+
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div class="plan-name">Basic Plan</div>
+                    <div class="plan-price">৳999<span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>Gym Access - Full Time</li>
+                        <li>All Equipment Access</li>
+                        <li>Locker Room Access</li>
+                        <li>Basic Support</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: auto;" onclick="openBookingModal('Basic Plan', '৳999/month')">Choose Plan</button>
+                </div>
+
+                <div class="plan-card featured">
+                    <div class="plan-name">Premium Plan</div>
+                    <div class="plan-price">৳2,999<span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>All Basic Benefits</li>
+                        <li>Personal Trainer Access</li>
+                        <li>Nutrition Consultation</li>
+                        <li>Priority Support</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: auto;" onclick="openBookingModal('Premium Plan', '৳2,999/month')">Choose Plan</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-name">Elite Plan</div>
+                    <div class="plan-price">৳4,999<span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>All Premium Benefits</li>
+                        <li>1-on-1 Training</li>
+                        <li>Meal Planning Included</li>
+                        <li>24/7 Support</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: auto;" onclick="openBookingModal('Elite Plan', '৳4,999/month')">Choose Plan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section" id="contact">
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <h2 class="section-title">Get in Touch</h2>
+                <div class="section-subtitle">Connect with Ekhon Lagbe</div>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Connect With Us</h3>
+                    <p>Have questions? Want to know more about our membership plans and services? Reach out to us through WhatsApp or call us today!</p>
+                </div>
+
+                <div class="contact-channels">
+                    <a class="contact-card whatsapp-card" href="javascript:openWhatsApp('Hello OWN GYM, I want to know more about your services.');" onclick="return false;">
+                        <div class="contact-icon">💬</div>
+                        <h4>WhatsApp</h4>
+                        <p>01402525700</p>
+                        <span class="contact-label">Chat with us instantly</span>
+                    </a>
+
+                    <div class="contact-card facebook-card disabled">
+                        <div class="contact-icon">👍</div>
+                        <h4>Facebook</h4>
+                        <p>OWN GYM</p>
+                        <span class="contact-label-disabled">Coming Soon</span>
+                    </div>
+
+                    <div class="contact-card instagram-card disabled">
+                        <div class="contact-icon">📷</div>
+                        <h4>Instagram</h4>
+                        <p>@owngym</p>
+                        <span class="contact-label-disabled">Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== SHOP SECTION ===== -->
+    <section id="shop">
+        <div class="shop-section">
+            <div class="shop-header">
+                <h1 style="font-size: 2.5rem; font-weight: 900; color: var(--primary-color); margin-bottom: 0.5rem;">🛍️ OWN GYM Shop</h1>
+                <p style="font-size: 1.1rem; color: var(--text-gray);">Premium fitness gear, supplements, and branded merchandise</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- T-Shirt Product -->
+                <div class="product-card" onclick="showProduct('tshirt')">
+                    <div class="product-image">🎽</div>
+                    <div class="product-info">
+                        <div class="product-category">Apparel</div>
+                        <h3 class="product-name">OWN GYM T-Shirt</h3>
+                        <p class="product-description">Premium quality cotton blend t-shirt with OWN GYM branding. Perfect for workouts or casual wear.</p>
+                        <div class="product-footer">
+                            <span class="product-price">৳450</span>
+                            <button class="view-btn" onclick="event.stopPropagation(); showProduct('tshirt')">View →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pants Product -->
+                <div class="product-card" onclick="showProduct('pants')">
+                    <div class="product-image">👖</div>
+                    <div class="product-info">
+                        <div class="product-category">Apparel</div>
+                        <h3 class="product-name">Gym Pants</h3>
+                        <p class="product-description">Comfortable and stylish gym pants made from breathable fabric. Ideal for intense workouts.</p>
+                        <div class="product-footer">
+                            <span class="product-price">৳650</span>
+                            <button class="view-btn" onclick="event.stopPropagation(); showProduct('pants')">View →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tank Top Product -->
+                <div class="product-card">
+                    <div class="product-image">🏃</div>
+                    <div class="product-info">
+                        <div class="product-category">Apparel</div>
+                        <h3 class="product-name">Performance Tank</h3>
+                        <p class="product-description">Lightweight sleeveless tank top for maximum mobility and ventilation during training.</p>
+                        <div class="product-footer">
+                            <span class="product-price">৳350</span>
+                            <button class="view-btn" onclick="event.stopPropagation(); openWhatsApp('I am interested in the Performance Tank');">View →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Protein Powder Product -->
+                <div class="product-card">
+                    <div class="product-image">🥇</div>
+                    <div class="product-info">
+                        <div class="product-category">Supplements</div>
+                        <h3 class="product-name">Protein Powder</h3>
+                        <p class="product-description">High-quality whey protein powder for muscle building and recovery.</p>
+                        <div class="product-footer">
+                            <span class="product-price">৳1,200</span>
+                            <button class="view-btn" onclick="event.stopPropagation(); openWhatsApp('I am interested in the Protein Powder');">View →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dumbbells Product -->
+                <div class="product-card">
+                    <div class="product-image">🏋️</div>
+                    <div class="product-info">
+                        <div class="product-category">Equipment</div>
+                        <h3 class="product-name">Dumbbells Set</h3>
+                        <p class="product-description">Complete set of adjustable dumbbells for home and gym training.</p>
+                        <div class="product-footer">
+                            <span class="product-price">৳3,500</span>
+                            <button class="view-btn" onclick="event.stopPropagation(); openWhatsApp('I am interested in the Dumbbells Set');">View →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resistance Bands Product -->
+                <div class="product-card">
+                    <div class="product-image">💪</div>
+                    <div class="product-info">
+                        <div class="product-category">Equipment</div>
+                        <h3 class="product-name">Resistance Bands</h3>
+                        <p class="product-description">Professional-grade resistance bands for strength training and rehabilitation.</p>
+                        <div class="product-footer">
+                            <span class="product-price">৳450</span>
+                            <button class="view-btn" onclick="event.stopPropagation(); openWhatsApp('I am interested in the Resistance Bands');">View →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCT DETAIL: T-SHIRT ===== -->
+    <section id="product-tshirt">
+        <div class="breadcrumb">
+            <a onclick="showSection('shop')">Shop</a> > <span>OWN GYM T-Shirt</span>
+        </div>
+
+        <div class="product-page">
+            <div id="successMessage" class="success-message">✓ Product inquiry sent to WhatsApp!</div>
+            
+            <div class="product-container">
+                <div class="product-image-section">
+                    <div class="product-image-large">🎽</div>
+                    <div>
+                        <p style="margin-bottom: 1rem; text-align: center; color: var(--text-gray);">Choose Color:</p>
+                        <div class="product-colors">
+                            <div class="color-option color-black active" onclick="selectColor('Black', this)"></div>
+                            <div class="color-option color-white" onclick="selectColor('White', this)"></div>
+                            <div class="color-option color-red" onclick="selectColor('Orange', this)"></div>
+                            <div class="color-option color-blue" onclick="selectColor('Blue', this)"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-details">
+                    <h1 class="product-title">OWN GYM T-Shirt</h1>
+                    <div class="product-price-detail">৳450</div>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>(124 reviews)</span>
+                    </div>
+
+                    <p class="product-description-detail">
+                        Experience comfort and style with the OWN GYM Premium T-Shirt. Made from high-quality cotton blend fabric, this t-shirt is perfect for both workouts and casual wear. Features the iconic OWN GYM branding and is available in multiple colors and sizes.
+                    </p>
+
+                    <div class="product-features">
+                        <h4>Product Highlights</h4>
+                        <ul>
+                            <li>100% Cotton Blend Fabric</li>
+                            <li>Breathable & Comfortable</li>
+                            <li>Official OWN GYM Logo</li>
+                            <li>Available in 4 Colors</li>
+                            <li>Machine Washable</li>
+                        </ul>
+                    </div>
+
+                    <div class="size-section">
+                        <div class="size-label">Select Size *</div>
+                        <div class="size-options">
+                            <button class="size-btn" onclick="selectSize('XS', this)">XS</button>
+                            <button class="size-btn" onclick="selectSize('S', this)">S</button>
+                            <button class="size-btn" onclick="selectSize('M', this)">M</button>
+                            <button class="size-btn" onclick="selectSize('L', this)">L</button>
+                            <button class="size-btn" onclick="selectSize('XL', this)">XL</button>
+                            <button class="size-btn" onclick="selectSize('XXL', this)">XXL</button>
+                        </div>
+                    </div>
+
+                    <div class="quantity-section">
+                        <div class="quantity-label">Quantity</div>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="decreaseQuantity()">−</button>
+                            <div class="quantity-display" id="quantityDisplay">1</div>
+                            <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="orderNow('OWN GYM T-Shirt', 450)">📱 Order Now</button>
+                        <button class="btn btn-secondary" onclick="addToCart('OWN GYM T-Shirt', 450)">💾 Add to Cart</button>
+                    </div>
+
+                    <div class="shipping-info">
+                        <h4>✓ Free Shipping on Orders Above ৳1000</h4>
+                        <p>Delivery within 3-5 business days in Dhaka. All sizes are currently in stock.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCT DETAIL: PANTS ===== -->
+    <section id="product-pants">
+        <div class="breadcrumb">
+            <a onclick="showSection('shop')">Shop</a> > <span>Gym Pants</span>
+        </div>
+
+        <div class="product-page">
+            <div id="successMessage2" class="success-message">✓ Product inquiry sent to WhatsApp!</div>
+            
+            <div class="product-container">
+                <div class="product-image-section">
+                    <div class="product-image-large">👖</div>
+                    <div>
+                        <p style="margin-bottom: 1rem; text-align: center; color: var(--text-gray);">Choose Color:</p>
+                        <div class="product-colors">
+                            <div class="color-option color-black active" onclick="selectColorPants('Black', this)"></div>
+                            <div class="color-option color-gray" onclick="selectColorPants('Gray', this)"></div>
+                            <div class="color-option color-navy" onclick="selectColorPants('Navy', this)"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-details">
+                    <h1 class="product-title">Gym Pants</h1>
+                    <div class="product-price-detail">৳650</div>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span>(89 reviews)</span>
+                    </div>
+
+                    <p class="product-description-detail">
+                        Comfortable and stylish gym pants designed for intense workouts. Features breathable, moisture-wicking fabric that keeps you dry and comfortable during your training sessions. Available in multiple sizes with an elastic waistband and tapered fit.
+                    </p>
+
+                    <div class="product-features">
+                        <h4>Product Highlights</h4>
+                        <ul>
+                            <li>Moisture-Wicking Fabric</li>
+                            <li>Elastic Waistband</li>
+                            <li>Tapered Fit Design</li>
+                            <li>Multiple Pockets</li>
+                            <li>Lightweight & Breathable</li>
+                        </ul>
+                    </div>
+
+                    <div class="size-section">
+                        <div class="size-label">Select Size (Waist) *</div>
+                        <div class="size-options">
+                            <button class="size-btn" onclick="selectSizePants('28', this)">28</button>
+                            <button class="size-btn" onclick="selectSizePants('30', this)">30</button>
+                            <button class="size-btn" onclick="selectSizePants('32', this)">32</button>
+                            <button class="size-btn" onclick="selectSizePants('34', this)">34</button>
+                            <button class="size-btn" onclick="selectSizePants('36', this)">36</button>
+                            <button class="size-btn" onclick="selectSizePants('38', this)">38</button>
+                        </div>
+                        <div class="size-info">Sizes are in inches (waist measurement)</div>
+                    </div>
+
+                    <div class="quantity-section">
+                        <div class="quantity-label">Quantity</div>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="decreaseQuantityPants()">−</button>
+                            <div class="quantity-display" id="quantityDisplayPants">1</div>
+                            <button class="quantity-btn" onclick="increaseQuantityPants()">+</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="orderNowPants('Gym Pants', 650)">📱 Order Now</button>
+                        <button class="btn btn-secondary" onclick="addToCartPants('Gym Pants', 650)">💾 Add to Cart</button>
+                    </div>
+
+                    <div class="shipping-info">
+                        <h4>✓ Free Shipping on Orders Above ৳1000</h4>
+                        <p>Delivery within 3-5 business days in Dhaka. Fast shipping available for urgent orders.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about">
+        <div class="about-section">
+            <div class="section-header">
+                <h2 class="section-title">About OWN GYM</h2>
+                <div class="section-subtitle">Your Journey to Fitness Excellence Starts Here</div>
+            </div>
+
+            <div class="about-intro">
+                <h2>Who We Are</h2>
+                <p>OWN GYM is a premier fitness and training gym dedicated to transforming lives through professional guidance, modern equipment, and a supportive community. We believe that fitness is not just about building muscles—it's about building confidence, strength, and a better version of yourself. Our mission is to make fitness accessible, affordable, and enjoyable for everyone.</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <h3>🎯 Our Mission</h3>
+                    <p>To empower individuals to achieve their fitness goals through expert guidance, cutting-edge facilities, and a community that motivates and supports every member on their wellness journey.</p>
+                </div>
+                <div class="value-card">
+                    <h3>👁️ Our Vision</h3>
+                    <p>To become the most trusted and preferred fitness destination in the region, known for transforming lives and building a culture of health and wellness.</p>
+                </div>
+                <div class="value-card">
+                    <h3>💪 Core Values</h3>
+                    <p>Excellence, Integrity, Community, Innovation, and Inclusivity. We believe in creating an environment where everyone feels welcome and motivated to achieve their best.</p>
+                </div>
+            </div>
+
+            <div class="about-intro" style="margin-top: 3rem;">
+                <h2>Why Choose Ekhon Lagbe?</h2>
+                <ul style="list-style: none; color: var(--text-gray); line-height: 2;">
+                    <li>✓ Professional and certified trainers with years of experience</li>
+                    <li>✓ State-of-the-art fitness equipment and facilities</li>
+                    <li>✓ Personalized training programs tailored to your goals</li>
+                    <li>✓ Nutrition and diet consultation services</li>
+                    <li>✓ Affordable membership plans for every budget</li>
+                    <li>✓ Supportive and motivating community environment</li>
+                    <li>✓ Premium gym merchandise and supplements</li>
+                    <li>✓ Flexible timings and accessible location</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join OWN GYM</h2>
+                <button class="close-btn" onclick="closeBookingModal()">&times;</button>
+            </div>
+
+            <div class="plan-info">
+                <p><strong>Plan:</strong> <span id="modalPlanName">Basic Plan</span></p>
+                <p><strong>Price:</strong> <span id="modalPlanPrice">৳999/month</span></p>
+            </div>
+
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="bookingFullName">Full Name *</label>
+                    <input type="text" id="bookingFullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingPhoneNumber">Phone Number *</label>
+                    <input type="tel" id="bookingPhoneNumber" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingEmail">Email</label>
+                    <input type="email" id="bookingEmail" placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingAge">Age *</label>
+                    <input type="number" id="bookingAge" placeholder="Enter your age" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingGender">Gender *</label>
+                    <select id="bookingGender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingAddress">Address</label>
+                    <input type="text" id="bookingAddress" placeholder="Enter your address">
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingTrainingTime">Preferred Training Time *</label>
+                    <select id="bookingTrainingTime" required>
+                        <option value="">Select Time</option>
+                        <option value="Early Morning (5-7 AM)">Early Morning (5-7 AM)</option>
+                        <option value="Morning (7-10 AM)">Morning (7-10 AM)</option>
+                        <option value="Afternoon (12-3 PM)">Afternoon (12-3 PM)</option>
+                        <option value="Evening (4-7 PM)">Evening (4-7 PM)</option>
+                        <option value="Night (7-10 PM)">Night (7-10 PM)</option>
+                    </select>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="button" class="cancel-btn" onclick="closeBookingModal()">Cancel</button>
+                    <button type="button" class="submit-btn" onclick="submitBookingForm()">Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a onclick="openWhatsApp('Hello, I want to know more about OWN GYM.');" class="floating-whatsapp" title="Chat with us on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.967 1.523c-1.528.872-2.771 2.09-3.68 3.534-.91 1.444-1.348 3.062-1.318 4.72.03 1.658.49 3.253 1.364 4.728l-.322 1.176 1.207-.313c1.405.364 2.853.564 4.32.563 5.45 0 9.882-4.432 9.882-9.882 0-2.641-1.034-5.127-2.914-6.993-1.88-1.866-4.37-2.892-7.009-2.892m6.444 12.374c-1.285 1.565-3.12 2.456-5.064 2.456-.923 0-1.8-.167-2.635-.492.366.051.733.077 1.1.077 1.79 0 3.474-.646 4.745-1.825 1.27-1.179 1.982-2.747 2.006-4.414.024-1.667-.635-3.253-1.852-4.427-1.217-1.175-2.84-1.854-4.563-1.89-1.723-.036-3.346.554-4.563 1.664-1.216 1.11-1.89 2.586-1.916 4.152-.026 1.566.597 3.064 1.757 4.222l-1.147 1.476c-2.237-2.747-3.135-6.444-.967-10.194 2.168-3.75 7.088-4.99 11.023-2.822 3.935 2.168 5.35 7.297 3.182 11.047M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+        </svg>
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 OWN GYM - Premium Fitness & Training Gym. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // ===== SECTION NAVIGATION =====
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+            
+            // Close hamburger menu
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+        }
+
+        function showProduct(productType) {
+            if (productType === 'tshirt') {
+                showSection('product-tshirt');
+                resetTshirtProduct();
+            } else if (productType === 'pants') {
+                showSection('product-pants');
+                resetPantsProduct();
+            }
+        }
+
+        // ===== HAMBURGER MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ===== WHATSAPP FUNCTION =====
+        function openWhatsApp(message) {
+            const phoneNumber = '8801402525700';
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // ===== BOOKING MODAL =====
+        let currentMembershipPlan = '';
+        let currentMembershipPrice = '';
+
+        function openBookingModal(planName, price) {
+            currentMembershipPlan = planName;
+            currentMembershipPrice = price;
+            document.getElementById('modalPlanName').textContent = planName;
+            document.getElementById('modalPlanPrice').textContent = price;
+            document.getElementById('bookingModal').classList.add('active');
+            document.getElementById('bookingForm').reset();
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        function submitBookingForm() {
+            const fullName = document.getElementById('bookingFullName').value;
+            const phoneNumber = document.getElementById('bookingPhoneNumber').value;
+            const age = document.getElementById('bookingAge').value;
+            const gender = document.getElementById('bookingGender').value;
+            const address = document.getElementById('bookingAddress').value;
+            const email = document.getElementById('bookingEmail').value;
+            const trainingTime = document.getElementById('bookingTrainingTime').value;
+
+            if (!fullName || !phoneNumber || !age || !gender || !trainingTime) {
+                alert('Please fill all required fields');
+                return;
+            }
+
+            const message = `🏋️ *OWN GYM Membership Booking* 🏋️
+
+*Membership Plan:* ${currentMembershipPlan}
+*Price:* ${currentMembershipPrice}
+
+*Personal Details:*
+📝 Name: ${fullName}
+📱 Phone: ${phoneNumber}
+📧 Email: ${email || 'Not provided'}
+📅 Age: ${age}
+👤 Gender: ${gender}
+📍 Address: ${address || 'Not provided'}
+🕐 Preferred Training Time: ${trainingTime}
+
+Please confirm my membership booking and send me the complete registration details.
+
+Thank you!`;
+
+            openWhatsApp(message);
+            closeBookingModal();
+        }
+
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('bookingModal');
+            if (e.target === modal) {
+                closeBookingModal();
+            }
+        });
+
+        // ===== T-SHIRT PRODUCT =====
+        let selectedSizeTshirt = '';
+        let selectedColorTshirt = 'Black';
+        let quantityTshirt = 1;
+
+        function selectSize(size, element) {
+            selectedSizeTshirt = size;
+            document.querySelectorAll('#product-tshirt .size-btn').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function selectColor(color, element) {
+            selectedColorTshirt = color;
+            document.querySelectorAll('#product-tshirt .color-option').forEach(opt => opt.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function increaseQuantity() {
+            quantityTshirt++;
+            document.getElementById('quantityDisplay').textContent = quantityTshirt;
+        }
+
+        function decreaseQuantity() {
+            if (quantityTshirt > 1) {
+                quantityTshirt--;
+                document.getElementById('quantityDisplay').textContent = quantityTshirt;
+            }
+        }
+
+        function resetTshirtProduct() {
+            selectedSizeTshirt = '';
+            selectedColorTshirt = 'Black';
+            quantityTshirt = 1;
+            document.getElementById('quantityDisplay').textContent = '1';
+            document.querySelectorAll('#product-tshirt .size-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('#product-tshirt .color-option').forEach((opt, idx) => {
+                if (idx === 0) opt.classList.add('active');
+                else opt.classList.remove('active');
+            });
+        }
+
+        function orderNow(productName, price) {
+            if (!selectedSizeTshirt) {
+                alert('Please select a size');
+                return;
+            }
+
+            const message = `🎽 *${productName} Order*
+            
+*Product:* ${productName}
+*Color:* ${selectedColorTshirt}
+*Size:* ${selectedSizeTshirt}
+*Quantity:* ${quantityTshirt}
+*Price:* ৳${price * quantityTshirt}
+
+Please confirm my order and provide delivery details.`;
+
+            openWhatsApp(message);
+        }
+
+        function addToCart(productName, price) {
+            if (!selectedSizeTshirt) {
+                alert('Please select a size');
+                return;
+            }
+
+            const message = `🛒 *Add to Cart*
+
+*Product:* ${productName}
+*Color:* ${selectedColorTshirt}
+*Size:* ${selectedSizeTshirt}
+*Quantity:* ${quantityTshirt}
+
+I would like to add this to my cart.`;
+
+            openWhatsApp(message);
+            
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+
+        // ===== PANTS PRODUCT =====
+        let selectedSizePants = '';
+        let selectedColorPants = 'Black';
+        let quantityPants = 1;
+
+        function selectSizePants(size, element) {
+            selectedSizePants = size;
+            document.querySelectorAll('#product-pants .size-btn').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function selectColorPants(color, element) {
+            selectedColorPants = color;
+            document.querySelectorAll('#product-pants .color-option').forEach(opt => opt.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function increaseQuantityPants() {
+            quantityPants++;
+            document.getElementById('quantityDisplayPants').textContent = quantityPants;
+        }
+
+        function decreaseQuantityPants() {
+            if (quantityPants > 1) {
+                quantityPants--;
+                document.getElementById('quantityDisplayPants').textContent = quantityPants;
+            }
+        }
+
+        function resetPantsProduct() {
+            selectedSizePants = '';
+            selectedColorPants = 'Black';
+            quantityPants = 1;
+            document.getElementById('quantityDisplayPants').textContent = '1';
+            document.querySelectorAll('#product-pants .size-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('#product-pants .color-option').forEach((opt, idx) => {
+                if (idx === 0) opt.classList.add('active');
+                else opt.classList.remove('active');
+            });
+        }
+
+        function orderNowPants(productName, price) {
+            if (!selectedSizePants) {
+                alert('Please select a size');
+                return;
+            }
+
+            const message = `👖 *${productName} Order*
+            
+*Product:* ${productName}
+*Color:* ${selectedColorPants}
+*Size:* ${selectedSizePants}" (Waist)
+*Quantity:* ${quantityPants}
+*Price:* ৳${price * quantityPants}
+
+Please confirm my order and provide delivery details.`;
+
+            openWhatsApp(message);
+        }
+
+        function addToCartPants(productName, price) {
+            if (!selectedSizePants) {
+                alert('Please select a size');
+                return;
+            }
+
+            const message = `🛒 *Add to Cart*
+
+*Product:* ${productName}
+*Color:* ${selectedColorPants}
+*Size:* ${selectedSizePants}" (Waist)
+*Quantity:* ${quantityPants}
+
+I would like to add this to my cart.`;
+
+            openWhatsApp(message);
+            
+            const successMsg = document.getElementById('successMessage2');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
